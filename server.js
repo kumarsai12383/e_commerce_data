@@ -19,7 +19,13 @@ mongoose
 app.get("/", (req, res) => {
   res.send("API Running");
 });
-
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    status: "ok",
+    uptime: process.uptime(),
+    timestamp: new Date().toISOString(),
+  });
+});
 app.get("/products", async (req, res) => {
   try {
     const products = await Product.find();
